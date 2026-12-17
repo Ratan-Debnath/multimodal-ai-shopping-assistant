@@ -1,65 +1,123 @@
 # 🛒 Multimodal AI Shopping Assistant
 
-An AI-powered e-commerce shopping assistant that helps users discover, compare, and order products through natural language conversations and product image uploads.
+An AI-powered e-commerce shopping assistant that enables customers to discover products, receive recommendations, check ratings, and place orders through natural language conversations and product image uploads.
 
-Built with **Python, Streamlit, LangChain, Groq Vision Models, and SQLite**, this project combines conversational AI with multimodal image understanding to create an interactive shopping experience.
+Built using **Python, Streamlit, LangChain, Groq AI, and SQLite**, this project combines conversational AI, multimodal image understanding, intelligent product discovery, and customer order processing into an interactive shopping experience.
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App-red.svg)](https://streamlit.io/)
-[![LangChain](https://img.shields.io/badge/LangChain-AI-green.svg)](https://www.langchain.com/)
-[![Groq](https://img.shields.io/badge/Groq-LLM%20%26%20Vision-orange.svg)](https://groq.com/)
-[![SQLite](https://img.shields.io/badge/Database-SQLite-lightgrey.svg)](https://www.sqlite.org/)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-red)
+![LangChain](https://img.shields.io/badge/LangChain-AI%20Agent-green)
+![Groq](https://img.shields.io/badge/Groq-AI%20Inference-orange)
+![SQLite](https://img.shields.io/badge/SQLite-Database-lightgrey)
+
+---
 
 ## 🚀 Project Overview
 
-The Multimodal AI Shopping Assistant allows customers to interact with an intelligent shopping agent using either text or product images.
+The Multimodal AI Shopping Assistant provides an intelligent shopping experience where customers can interact with an AI assistant using text or product images.
 
-Instead of manually searching through a product catalog, users can describe what they need or upload a product photograph. The AI assistant analyzes the request, searches the product database, retrieves customer ratings, and recommends relevant products.
+Customers can describe the products they are looking for, upload product images, explore available products, compare prices, check customer ratings, and request to purchase products through natural language conversations.
 
-The system also supports a checkout workflow that requires explicit customer confirmation before placing an order.
+The AI shopping agent understands customer requests and uses specialized tools to search the product catalog, retrieve product reviews, and process customer orders.
+
+Once a customer selects a product and explicitly confirms the purchase, the checkout functionality records the order in the SQLite database.
+
+The goal is to make online shopping more conversational, intelligent, and convenient.
 
 ## ✨ Key Features
 
-- **🖼️ Image-Based Product Discovery:** Upload a product image and use a Groq vision model to identify product characteristics and generate search keywords.
-- **💬 Conversational Shopping:** Ask questions and search for products using natural language.
-- **🔎 Intelligent Product Search:** Search the SQLite catalog by product name, category, and description.
-- **💰 Price Filtering:** Find products within a specified maximum price.
-- **🌱 Organic Product Filtering:** Filter products according to catalog-supported organic status.
-- **⭐ Review and Rating Analysis:** Retrieve average product ratings and review counts.
-- **🤖 AI Product Recommendations:** Use an LLM-powered agent to interpret requests and recommend relevant catalog products.
-- **🛍️ Product Checkout:** Create an order using the selected product ID after explicit customer confirmation.
-- **🗃️ SQLite Database:** Store product information, reviews, and order records.
+### 1. Multimodal Product Discovery
+- Upload product images to identify and describe products.
+- Use a Groq vision model to analyze uploaded images.
+- Convert image descriptions into product search requests.
+
+### 2. Conversational AI Shopping
+- Interact with the shopping assistant using natural language.
+- Ask questions about available products.
+- Search for products based on names, categories, and descriptions.
+- Receive AI-generated product recommendations.
+
+### 3. Intelligent Product Search
+- Search products from the SQLite catalog.
+- Retrieve product information and descriptions.
+- Filter products based on maximum price.
+- Identify organic products using available catalog information.
+
+### 4. Product Ratings and Reviews
+- Retrieve customer ratings for products.
+- Calculate average product ratings.
+- Access review counts and customer feedback.
+- Use rating information to support product selection.
+
+### 5. Customer Order Placement
+- Customers can request to purchase products through natural language conversations.
+- The AI assistant helps identify the product the customer wants to order.
+- Customers can confirm their selected product before checkout.
+- The checkout tool processes the confirmed purchase request.
+- Order information is saved in the SQLite database.
+
+### 6. Order Recording
+- Store confirmed customer orders.
+- Record product ID, product name, price, and order date.
+- Maintain order records in the local database.
+
+### 7. Interactive Web Interface
+- Built with Streamlit.
+- Supports text-based conversations and image uploads.
+- Provides an interactive shopping assistant experience.
+
+---
 
 ## 🧠 System Architecture
 
 ```mermaid
 flowchart TD
-    A[User] --> B[Streamlit Application]
-    B --> C{Input Type}
-    C -->|Text| D[LangChain Shopping Agent]
+    A[Customer] --> B[Streamlit Application]
+    B --> C{Customer Input}
+    C -->|Text Request| D[LangChain Shopping Agent]
     C -->|Product Image| E[Groq Vision Model]
     E --> F[Product Description]
     F --> D
+
     D --> G[Product Search Tool]
-    D --> H[Rating Tool]
+    D --> H[Product Rating Tool]
     D --> I[Checkout Tool]
+
     G --> J[(SQLite Database)]
     H --> J
-    I --> J
-    J --> K[Product Results and Recommendations]
-    K --> B
-    B --> A
+
+    I --> K{Customer Confirmation}
+    K -->|Confirmed| L[Create Customer Order]
+    K -->|Not Confirmed| M[Continue Conversation]
+
+    L --> N[(Orders Table)]
+    N --> O[Order Confirmation]
+    O --> B
+
+    G --> P[Product Recommendations]
+    H --> P
+    P --> B
 ```
 
-### How It Works
+## 🔄 How It Works
 
-1. The user enters a shopping request or uploads a product image.
-2. For image input, the vision model analyzes the image and produces a structured product description.
-3. The shopping agent interprets the request and selects the appropriate tools.
-4. The product search tool retrieves matching catalog records.
-5. The rating tool retrieves product ratings and review information.
-6. The assistant presents relevant products and recommendations.
-7. If the customer explicitly confirms an order, the checkout tool records it in the database.
+The application follows this workflow:
+
+1. **Customer Interaction:** The customer opens the Streamlit application and starts a conversation with the shopping assistant.
+2. **Input Processing:** The customer either describes a product using text or uploads a product image.
+3. **Image Understanding:** For image-based requests, the Groq vision model analyzes the image and generates a product description.
+4. **AI Agent Processing:** The LangChain-powered shopping agent interprets the customer's request and selects the appropriate tools.
+5. **Product Search:** The product search tool retrieves matching products from the SQLite database.
+6. **Rating Retrieval:** The rating tool retrieves product ratings and review information.
+7. **Product Recommendation:** The assistant presents relevant product information and recommendations.
+8. **Customer Purchase Request:** The customer tells the assistant which product they want to purchase.
+9. **Product Selection:** The assistant identifies the selected product and its available information.
+10. **Customer Confirmation:** The customer explicitly confirms the purchase before checkout.
+11. **Order Placement:** The checkout tool processes the confirmed order request.
+12. **Order Recording:** The order details are stored in the SQLite database.
+13. **Order Confirmation:** The assistant informs the customer about the order submission.
+
+---
 
 ## 🛠️ Technology Stack
 
@@ -69,9 +127,9 @@ flowchart TD
 | Streamlit | Interactive web interface |
 | LangChain | AI agent orchestration and tool calling |
 | Groq API | Language model and vision inference |
-| SQLite | Product, review, and order storage |
-| Pydantic | Structured tool input validation |
-| Pillow | Product image processing |
+| SQLite | Product, review, and order database |
+| Pydantic | Structured input validation |
+| Pillow | Image processing |
 | python-dotenv | Environment variable management |
 
 ## 📁 Project Structure
@@ -79,7 +137,7 @@ flowchart TD
 ```text
 multimodal-ai-shopping-assistant/
 │
-├── app.py                 # Streamlit user interface
+├── app.py                 # Streamlit application
 ├── shopping_agent.py     # AI shopping agent and vision processing
 ├── reviews_api.py        # Product rating and review functions
 ├── setup_db.py           # SQLite database initialization
@@ -109,19 +167,20 @@ multimodal-ai-shopping-assistant/
 
 ```bash
 git clone https://github.com/Ratan-Debnath/multimodal-ai-shopping-assistant.git
+
 cd multimodal-ai-shopping-assistant
 ```
 
 ### 2. Create a Virtual Environment
 
-Windows:
+**Windows:**
 
 ```powershell
 python -m venv venv
 venv\Scripts\activate
 ```
 
-Linux / macOS:
+**Linux / macOS:**
 
 ```bash
 python -m venv venv
@@ -134,19 +193,19 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure Your Groq API Key
+### 4. Configure Groq API Key
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root directory:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Get an API key from:
+Get your API key from:
 
 https://console.groq.com/keys
 
-**Security:** Never commit your `.env` file or expose your API key publicly.
+**Important:** Never upload your actual API key or `.env` file to GitHub.
 
 ### 5. Initialize the Database
 
@@ -154,7 +213,7 @@ https://console.groq.com/keys
 python setup_db.py
 ```
 
-This creates the local SQLite database and initializes the sample product and review data.
+This initializes the SQLite database with sample product and review information.
 
 ### 6. Run the Application
 
@@ -162,72 +221,117 @@ This creates the local SQLite database and initializes the sample product and re
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal to interact with the application.
+Open the local URL displayed in your terminal to start using the shopping assistant.
+
+---
 
 ## 📸 Application Screenshots
 
-The repository includes screenshots in the `output/` directory.
+The following screenshots are included in the repository's `output/` directory.
 
 ### Application Interface
 
-![Application Screenshot](output/1.png)
+![Application Interface](output/1.png)
 
-### Product Discovery and Results
+### Product Discovery
 
 ![Product Discovery](output/2.png)
 
-### Shopping Assistant Interaction
+### AI Shopping Conversation
 
-![Shopping Assistant](output/3.png)
+![AI Shopping Conversation](output/3.png)
 
-### Additional Application Screens
+### Product Recommendations
 
-![Application Screenshot](output/4.png)
+![Product Recommendations](output/4.png)
+
+### Additional Application View
 
 ![Application Screenshot](output/5.png)
 
-## 🔐 Environment Variables
+---
 
-| Variable | Description |
-|---|---|
-| `GROQ_API_KEY` | API key used for Groq language and vision models |
+## 🗄️ Database Structure
+
+The project uses SQLite to manage product information, customer reviews, and order records.
+
+### Products Table
+
+Stores product information, including:
+- Product ID
+- Product name
+- Category
+- Price
+- Description
+- Organic status
+
+### Reviews Table
+
+Stores customer feedback, including:
+- Review ID
+- Product ID
+- Rating
+- Reviewer name
+- Review text
+
+### Orders Table
+
+Stores customer purchase records, including:
+- Order ID
+- Product ID
+- Product name
+- Price
+- Order date
+
+---
 
 ## 🧪 Testing
 
-The repository includes a vision testing script:
+The repository includes scripts for testing and checking model functionality.
+
+**Vision model testing:**
 
 ```bash
 python test_vision.py
 ```
 
-The model-checking utility is also included:
+**Model checking:**
 
 ```bash
 python autocheck_model.py
 ```
 
-## 🎯 Project Objectives
+---
+
+## 🎯 Project Objectives and Learning Outcomes
 
 This project demonstrates practical implementation of:
 
-- Multimodal AI and image understanding
-- LLM-powered autonomous tool selection
-- Conversational AI application development
-- Retrieval and filtering from structured product data
-- AI-assisted product recommendation
-- Database integration with an AI agent
-- Building an interactive application using Streamlit
+- Multimodal AI and image understanding.
+- Large Language Model (LLM) integration.
+- AI agent development with LangChain.
+- Tool calling and function orchestration.
+- Natural language product search.
+- AI-powered product recommendation.
+- Customer review and rating retrieval.
+- Natural language customer purchase requests.
+- Customer-confirmed order placement.
+- Automated order recording using SQLite.
+- Building interactive AI applications with Streamlit.
 
 ## 🔮 Future Improvements
 
-- Add vector-based semantic product search.
-- Implement personalized recommendations using customer behavior.
-- Add product comparison functionality.
-- Introduce persistent conversation history.
-- Improve product image matching and retrieval.
-- Add authentication and customer profiles.
-- Integrate a production-ready e-commerce payment workflow.
-- Deploy the application to a cloud platform.
+- Semantic product search using vector databases.
+- Personalized product recommendations.
+- Advanced product comparison.
+- Customer authentication and profile management.
+- Persistent conversation history.
+- Order history and order tracking.
+- Shopping cart functionality.
+- Payment gateway integration.
+- Cloud deployment and production optimization.
+
+---
 
 ## 👨‍💻 Author
 
@@ -235,8 +339,9 @@ This project demonstrates practical implementation of:
 
 AI Engineer | Machine Learning | Generative AI | NLP
 
-GitHub: [@Ratan-Debnath](https://github.com/Ratan-Debnath)
+- GitHub: [Ratan-Debnath](https://github.com/Ratan-Debnath)
+- Project Repository: [Multimodal AI Shopping Assistant](https://github.com/Ratan-Debnath/multimodal-ai-shopping-assistant)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you find this project interesting, please consider giving the repository a star!
