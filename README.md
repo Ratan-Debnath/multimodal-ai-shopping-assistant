@@ -156,7 +156,7 @@ multimodal-ai-shopping-assistant/
 │   ├── 4.png
 │   └── 5.png
 │
-├── honey.png
+├
 ├── requirements.txt
 └── .gitignore
 ```
